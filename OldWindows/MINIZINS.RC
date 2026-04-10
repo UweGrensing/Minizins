@@ -1,0 +1,163 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Deutsch (Deutschland) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_DEU)
+#ifdef _WIN32
+LANGUAGE LANG_GERMAN, SUBLANG_GERMAN
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DIALOG DIALOG DISCARDABLE  0, 0, 287, 123
+STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Grensing BTC GmbH Mini-Zins"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Kredit&betrag:",IDC_STATIC,3,7,46,8
+    EDITTEXT        IDC_BETRAG,55,4,57,12,ES_AUTOHSCROLL
+    LTEXT           "€",IDC_STATIC,115,7,14,8
+    LTEXT           "&Zinssatz:",IDC_STATIC,3,25,39,8
+    EDITTEXT        IDC_ZINS,55,22,57,12,ES_AUTOHSCROLL
+    LTEXT           "%",IDC_STATIC,115,25,10,8
+    LTEXT           "&Ratenhöhe:",IDC_STATIC,3,43,42,8
+    EDITTEXT        IDC_RATE,55,40,57,12,ES_AUTOHSCROLL
+    LTEXT           "€",IDC_STATIC,115,43,15,8
+    LTEXT           "&Laufzeit:",IDC_STATIC,3,61,37,8
+    EDITTEXT        IDC_LAUFZEIT,55,58,57,12,ES_AUTOHSCROLL
+    LTEXT           "Mon.",IDC_STATIC,115,61,17,8
+    LTEXT           "Rest&wert:",IDC_STATIC,3,79,38,8
+    EDITTEXT        IDC_RESTWERT,55,76,57,12,ES_AUTOHSCROLL
+    LTEXT           "€",IDC_STATIC,115,79,14,8
+    LTEXT           "&Tilgungsverrechnungen:",IDC_STATIC,168,7,87,8
+    EDITTEXT        IDC_TILGUNGEN,258,4,27,12,ES_AUTOHSCROLL
+    LTEXT           "Z&insverrechnungen:",IDC_STATIC,168,25,83,8
+    EDITTEXT        IDC_ZINSVERR,258,22,27,12,ES_AUTOHSCROLL
+    LTEXT           "Raten pro &Jahr:",IDC_STATIC,168,43,74,8
+    EDITTEXT        IDC_RPJ,258,40,27,12,ES_AUTOHSCROLL
+    LTEXT           "V&orgezogene Ratenrückzahlung in Tagen:",IDC_STATIC,168,
+                    60,87,24
+    EDITTEXT        IDC_VGZ,258,72,27,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "",IDC_BERBETRAG,135,4,14,12
+    PUSHBUTTON      "",IDC_BERZINS,135,22,14,12
+    PUSHBUTTON      "",IDC_BERRATE,135,40,14,12
+    PUSHBUTTON      "",IDC_BERLAUFZEIT,135,58,14,12
+    PUSHBUTTON      "",IDC_BERRESTWERT,135,76,14,12
+    PUSHBUTTON      "&Über...",IDC_ABOUT,195,101,40,16
+    PUSHBUTTON      "Beenden",IDCANCEL,240,101,40,16
+    CONTROL         "",IDC_STATIC,"Static",SS_BLACKFRAME,158,4,1,87
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON1               ICON    DISCARDABLE     "ICON1.ICO"
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040704b0"
+        BEGIN
+            VALUE "Comments", "Minizins Zinsberechnungs-Anwendung\0"
+            VALUE "CompanyName", "Grensing Business Technology Consulting GmbH\0"
+            VALUE "FileDescription", "minizins32\0"
+            VALUE "FileVersion", "1, 1, 0, 0\0"
+            VALUE "InternalName", "minizins32\0"
+            VALUE "LegalCopyright", "Copyright © 1994-2006 by Grensing Business Technology Consulting GmbH, Überlingen\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "minizins32.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "Grensing Business Technology Consulting GmbH minizins32\0"
+            VALUE "ProductVersion", "1, 1, 0, 0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0, 1200, 0x407, 1200
+    END
+END
+
+#endif    // !_MAC
+
+#endif    // Deutsch (Deutschland) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

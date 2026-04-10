@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Zins | Premium Loan Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <h1>Mini-Zins</h1>
+            </div>
+            <div class="header-actions">
+                <button id="lang-toggle" class="btn-text">DE / EN</button>
+                <div class="theme-toggle">
+                    <button id="theme-switch" class="btn-icon">🌙</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="calculator-grid">
+                <!-- Main Parameters Card -->
+                <div class="card glass">
+                    <h2 data-i18n="loan_parameters">Loan Parameters</h2>
+                    <div class="input-group">
+                        <label for="betrag" data-i18n="loan_amount">Loan Amount</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="betrag" step="0.01">
+                            <span class="unit">€</span>
+                            <button class="btn-calc" id="calc-betrag" title="Calculate Amount">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                    <path d="M5 3v4" />
+                                    <path d="M19 17v4" />
+                                    <path d="M3 5h4" />
+                                    <path d="M17 19h4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="zins" data-i18n="interest_rate">Interest Rate</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="zins" step="0.001">
+                            <span class="unit">%</span>
+                            <button class="btn-calc" id="calc-zins" title="Calculate Rate">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                    <path d="M5 3v4" />
+                                    <path d="M19 17v4" />
+                                    <path d="M3 5h4" />
+                                    <path d="M17 19h4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rate" data-i18n="installment">Installment</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="rate" step="0.01">
+                            <span class="unit">€</span>
+                            <button class="btn-calc" id="calc-rate" title="Calculate Installment">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                    <path d="M5 3v4" />
+                                    <path d="M19 17v4" />
+                                    <path d="M3 5h4" />
+                                    <path d="M17 19h4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="laufzeit" data-i18n="duration">Duration (Months)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="laufzeit" step="1">
+                            <span class="unit">Mon.</span>
+                            <button class="btn-calc" id="calc-laufzeit" title="Calculate Duration">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                    <path d="M5 3v4" />
+                                    <path d="M19 17v4" />
+                                    <path d="M3 5h4" />
+                                    <path d="M17 19h4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="restwert" data-i18n="residual_value">Residual Value</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="restwert" step="0.01">
+                            <span class="unit">€</span>
+                            <button class="btn-calc" id="calc-restwert" title="Calculate Residual">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                                    <path d="M5 3v4" />
+                                    <path d="M19 17v4" />
+                                    <path d="M3 5h4" />
+                                    <path d="M17 19h4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings Card -->
+                <div class="card glass settings-card">
+                    <h2 data-i18n="advanced_settings">Advanced Settings</h2>
+
+                    <div class="input-group mini">
+                        <label for="tilgungen" data-i18n="repayment_clearings">Repayment Clearings / Year</label>
+                        <input type="number" id="tilgungen" value="12" min="1">
+                    </div>
+
+                    <div class="input-group mini">
+                        <label for="zinsverr" data-i18n="interest_clearings">Interest Clearings / Year</label>
+                        <input type="number" id="zinsverr" value="12" min="1">
+                    </div>
+
+                    <div class="input-group mini">
+                        <label for="rpj" data-i18n="payments_per_year">Payments / Year</label>
+                        <input type="number" id="rpj" value="12" min="1">
+                    </div>
+
+                    <div class="input-group mini">
+                        <label for="vgz" data-i18n="vgz_label">Advanced Payment Days</label>
+                        <input type="number" id="vgz" value="0" min="0">
+                    </div>
+
+                    <div class="actions">
+                        <button id="copy-btn" class="btn secondary">
+                            <span class="icon">📋</span> <span data-i18n="copy">Copy Results</span>
+                        </button>
+                        <button id="print-btn" class="btn secondary">
+                            <span class="icon">🖨️</span> <span data-i18n="print">Print Result</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Summary Card -->
+                <div class="card glass summary-card">
+                    <h2 data-i18n="summary">Quick Summary</h2>
+                    <div id="summary-content" data-i18n="enter_values">
+                        Enter values and click the question marks to calculate.
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 1994-2026 Grensing Business Technology Consulting GmbH | JS Rebuild 2026</p>
+        </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
