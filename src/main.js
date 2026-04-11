@@ -16,7 +16,7 @@ const i18n = {
     copy: "Ergebnis kopieren",
     print: "Drucken",
     summary: "Zusammenfassung",
-    enter_values: "Geben Sie Werte ein und klicken Sie auf das Fragezeichen zum Berechnen.",
+    enter_values: "Geben Sie Werte ein und klicken Sie zum Berechnen auf die Symboltaste.",
     calculated: "Berechnet: {value}",
     summary_text: "Ein Kredit über {betrag} € mit {zins}% Zinsen über {laufzeit} Monate führt zu einer Rate von {rate} €."
   },
@@ -35,7 +35,7 @@ const i18n = {
     copy: "Copy Results",
     print: "Print Result",
     summary: "Quick Summary",
-    enter_values: "Enter values and click the question marks to calculate.",
+    enter_values: "Enter values and click the symbol button to calculate.",
     calculated: "Calculated: {value}",
     summary_text: "A loan of {betrag} € with {zins}% interest over {laufzeit} months results in an installment of {rate} €."
   }
@@ -91,7 +91,7 @@ function updateSummary() {
   const z = inputs.zins.value;
   const l = inputs.laufzeit.value;
   const r = inputs.rate.value;
-  
+
   if (!b && !z && !l && !r) {
     summaryEl.textContent = i18n[currentLang].enter_values;
     return;
@@ -102,7 +102,7 @@ function updateSummary() {
     .replace('{zins}', z || '...')
     .replace('{laufzeit}', l || '...')
     .replace('{rate}', r || '...');
-  
+
   summaryEl.textContent = text;
 }
 
