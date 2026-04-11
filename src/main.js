@@ -43,6 +43,12 @@ const i18n = {
 
 let currentLang = 'de';
 
+function setLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('minizins-lang', lang);
+  updateUI();
+}
+
 function updateUI() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -104,24 +110,32 @@ function updateSummary() {
 document.getElementById('calc-betrag').addEventListener('click', () => {
   const calc = getCalculator();
   inputs.betrag.value = calc.calculateLoanAmount().toFixed(2);
+  const calc2 = getCalculator();
+  inputs.restwert.value = calc2.calculateResidualValue().toFixed(2);
   updateSummary();
 });
 
 document.getElementById('calc-zins').addEventListener('click', () => {
   const calc = getCalculator();
   inputs.zins.value = (calc.calculateInterestRate() * 100).toFixed(3);
+  const calc2 = getCalculator();
+  inputs.restwert.value = calc2.calculateResidualValue().toFixed(2);
   updateSummary();
 });
 
 document.getElementById('calc-rate').addEventListener('click', () => {
   const calc = getCalculator();
   inputs.rate.value = calc.calculateInstallment().toFixed(2);
+  const calc2 = getCalculator();
+  inputs.restwert.value = calc2.calculateResidualValue().toFixed(2);
   updateSummary();
 });
 
 document.getElementById('calc-laufzeit').addEventListener('click', () => {
   const calc = getCalculator();
   inputs.laufzeit.value = Math.round(calc.calculateDuration());
+  const calc2 = getCalculator();
+  inputs.restwert.value = calc2.calculateResidualValue().toFixed(2);
   updateSummary();
 });
 
@@ -133,15 +147,19 @@ document.getElementById('calc-restwert').addEventListener('click', () => {
 
 // Utils
 document.getElementById('lang-toggle').addEventListener('click', () => {
-  currentLang = currentLang === 'de' ? 'en' : 'de';
-  updateUI();
+  setLanguage(currentLang === 'de' ? 'en' : 'de');
 });
 
-document.getElementById('theme-switch').addEventListener('click', () => {
-  const body = document.body;
-  const isDark = body.getAttribute('data-theme') !== 'light';
-  body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+function setTheme(theme) {
+  document.body.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
   document.getElementById('theme-switch').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('minizins-theme', theme);
+}
+
+document.getElementById('theme-switch').addEventListener('click', () => {
+  const currentTheme = document.body.getAttribute('data-theme');
+  setTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });
 
 document.getElementById('copy-btn').addEventListener('click', () => {
@@ -155,5 +173,13 @@ document.getElementById('print-btn').addEventListener('click', () => {
 });
 
 // Initialize
-updateUI();
+const savedTheme = localStorage.getItem('minizins-theme') || 'dark';
+setTheme(savedTheme);
+
+const browserLang = navigator.language.split('-')[0];
+const supportedLangs = ['de', 'en'];
+const defaultLang = supportedLangs.includes(browserLang) ? browserLang : 'de';
+const savedLang = localStorage.getItem('minizins-lang') || defaultLang;
+setLanguage(savedLang);
+
 updateSummary();

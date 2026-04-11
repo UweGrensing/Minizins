@@ -64,16 +64,10 @@ header {
   letter-spacing: -0.02em;
 }
 
-.logo-icon {
-  background: var(--accent-gradient);
-  color: white;
+.logo-img {
   width: 32px;
   height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-weight: bold;
+  object-fit: contain;
 }
 
 .header-actions {
