@@ -18,7 +18,10 @@ const i18n = {
     summary: "Zusammenfassung",
     enter_values: "Geben Sie Werte ein und klicken Sie zum Berechnen auf die Symboltaste.",
     calculated: "Berechnet: {value}",
-    summary_text: "Ein Kredit über {betrag} € mit {zins}% Zinsen über {laufzeit} Monate führt zu einer Rate von {rate} €."
+    summary_text: "Ein Kredit über {betrag} € mit {zins}% Zinsen über {laufzeit} Monate führt zu einer Rate von {rate} €.",
+    about_title: "Über diesen Rechner",
+    about_text: "Mini-Zins ist ein professionelles Werkzeug für Kredit- und Annuitätenberechnungen. Berechnen Sie monatliche Raten, Gesamtlaufzeit, Zinssätze oder den verbleibenden Restwert mit höchster mathematischer Präzision. Basierend auf dem klassischen MINIZINS-Algorithmus.",
+    meta_desc: "Mini-Zins: Ein professioneller Finanzrechner für Kreditraten, Laufzeiten und Zinssätze mit Restwertunterstützung. Höchste Präzision für Ihre Finanzplanung."
   },
   en: {
     loan_parameters: "Loan Parameters",
@@ -37,7 +40,10 @@ const i18n = {
     summary: "Quick Summary",
     enter_values: "Enter values and click the symbol button to calculate.",
     calculated: "Calculated: {value}",
-    summary_text: "A loan of {betrag} € with {zins}% interest over {laufzeit} months results in an installment of {rate} €."
+    summary_text: "A loan of {betrag} € with {zins}% interest over {laufzeit} months results in an installment of {rate} €.",
+    about_title: "About the Calculator",
+    about_text: "Mini-Zins is a professional tool for loan and annuity calculations. Calculate your monthly installments, total duration, interest rates, or the remaining residual value with mathematical precision. Based on the classic MINIZINS algorithm.",
+    meta_desc: "Mini-Zins: A premium financial calculator for loan installments, duration, interest rates, and loan amounts with residual value support. Optimized for precision."
   }
 };
 
@@ -46,6 +52,14 @@ let currentLang = 'de';
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('minizins-lang', lang);
+  
+  // Update SEO attributes
+  document.documentElement.lang = lang;
+  const metaDesc = document.getElementById('meta-description');
+  if (metaDesc) {
+    metaDesc.setAttribute('content', i18n[lang].meta_desc);
+  }
+  
   updateUI();
 }
 

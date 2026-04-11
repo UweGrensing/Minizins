@@ -4,7 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini-Zins | Premium Loan Calculator</title>
+    <title>Mini-Zins | Premium Loan & Annuity Calculator</title>
+    <meta name="description" content="Mini-Zins: A premium financial calculator for loan installments, duration, interest rates, and loan amounts with residual value support. Optimized for precision." id="meta-description">
+    <link rel="canonical" href="https://software.grensing.de/minizins/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://software.grensing.de/minizins/">
+    <meta property="og:title" content="Mini-Zins | Premium Financial Calculator">
+    <meta property="og:description" content="Calculate loan installments, interest rates, and residual values with professional precision. JS-rebuild of the classic MINIZINS.">
+    <meta property="og:image" content="https://software.grensing.de/minizins/src/G-BTC-Logo-NurBild.svg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://software.grensing.de/minizins/">
+    <meta property="twitter:title" content="Mini-Zins | Premium Financial Calculator">
+    <meta property="twitter:description" content="Calculate loan installments, interest rates, and residual values with professional precision.">
+    <meta property="twitter:image" content="https://software.grensing.de/minizins/src/G-BTC-Logo-NurBild.svg">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Mini-Zins",
+      "applicationCategory": "FinancialApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "description": "Professional financial calculator for loan and annuity calculations including residual values."
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -18,7 +52,10 @@
         <header>
             <div class="logo">
                 <img src="./src/G-BTC-Logo-NurBild.svg" alt="G-BTC Logo" class="logo-img">
-                <h1>Mini-Zins</h1>
+                <div class="brand">
+                    <h1>Mini-Zins</h1>
+                    <span class="powered-by">powered by <a href="https://grensing.de" target="_blank">Grensing Business Technology Consulting GmbH</a></span>
+                </div>
             </div>
             <div class="header-actions">
                 <button id="lang-toggle" class="btn-text">DE / EN</button>
@@ -167,7 +204,16 @@
                 <div class="card glass summary-card">
                     <h2 data-i18n="summary">Quick Summary</h2>
                     <div id="summary-content" data-i18n="enter_values">
-                        Enter values and click the question marks to calculate.
+                        Enter values and click the symbol button to calculate.
+                    </div>
+                </div>
+
+                <!-- SEO / About Section -->
+                <div class="card glass about-card">
+                    <h2 data-i18n="about_title">About the Calculator</h2>
+                    <div id="about-content" class="seo-text" data-i18n="about_text">
+                        Mini-Zins is a professional tool for loan and annuity calculations. 
+                        Calculate your monthly installments, total duration, interest rates, or the remaining residual value with mathematical precision.
                     </div>
                 </div>
             </section>
@@ -175,6 +221,7 @@
 
         <footer>
             <p>&copy; 1994-2026 Grensing Business Technology Consulting GmbH | JS Rebuild 2026</p>
+            <a href="https://grensing.de/impressum.html">Impressum/Datenschutz</a>
         </footer>
     </div>
     <script type="module" src="./src/main.js"></script>
